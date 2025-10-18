@@ -15,6 +15,7 @@
     if (!formData.address.trim()) newErrors.address = 'Address is required';
 
     const order = {
+      id: `ORD-${Math.random().toString(36).slice(2,7).toUpperCase()}`,
       customer: { ...formData },
       items: cart.map(item => ({
         id: item.productId || item.id,
@@ -32,3 +33,12 @@
       ).toISOString().split('T')[0],
       notes: formData.notes
     };
+
+    // Persist order locally and clear cart
+    try {
+      const { addOrder } = await import('../utils/storage.js');
+      addOrder(order);
+    } catch {}
+    if (typeof clearCart === 'function') {
+      try { clearCart(); } catch {}
+    }

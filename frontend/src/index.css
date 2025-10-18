@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global premium theme tweaks */
+:root {
+  color-scheme: dark;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  @apply bg-gradient-to-br from-emerald-950 via-slate-950 to-black text-emerald-50 antialiased;
+}
+
+/* Nice scrollbars */
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: #065f46; border-radius: 8px; }
+*::-webkit-scrollbar-track { background: rgba(4, 47, 46, 0.4); }
